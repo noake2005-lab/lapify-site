@@ -327,11 +327,11 @@
   const dt=all('.dtabs button');
   function dash(b){
     sel(dt,b);
-    const fr=document.getElementById('dash-live'); if(fr&&!fr.hidden){ const u='https://lapify-app-production.up.railway.app/zaak/demo-koffie?sector=koffie&tab='+b.dataset.d; if(fr.dataset.u&&fr.dataset.u!==u) fr.src=u; fr.dataset.u=u; }
+    const fr=document.getElementById('dash-live'); if(fr){ const u='https://lapify-app-production.up.railway.app/zaak/demo-koffie?sector=koffie&tab='+b.dataset.d; if(!$('shot').hidden&&fr.dataset.u&&fr.dataset.u!==u) fr.src=u; fr.dataset.u=u; }
     all('.ticks li').forEach(x=>x.classList.toggle('on',x.dataset.d===b.dataset.d));
   }
   if(dt.length){ tabs(dt,dash); dash(dt[0]); }
-  const dbtn=$('dbtn'); if(dbtn) dbtn.addEventListener('click',()=>{ const fr=$('dash-live'); fr.src=fr.dataset.u||fr.dataset.src; fr.hidden=false; $('dpre').remove(); });
+  const dbtn=$('dbtn'); if(dbtn) dbtn.addEventListener('click',()=>{ const fr=$('dash-live'); fr.src=fr.dataset.u||fr.dataset.src; $('shot').hidden=false; $('dcta').remove(); });
   const ct=all('.choice button');
   function probeer(b){ sel(ct,b); all('.ppanel').forEach(x=>x.hidden=x.id!==b.dataset.p); }
   tabs(ct,probeer);
