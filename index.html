@@ -22,7 +22,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B0E14'/%3E%3Crect x='5' y='10' width='22' height='12' rx='6' fill='none' stroke='%234C8DFF' stroke-width='2.6'/%3E%3Ccircle cx='21' cy='10' r='3' fill='%234C8DFF'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/index.min.css">
-<link rel="stylesheet" href="css/extra.css?v=18">
+<link rel="stylesheet" href="css/extra.css?v=19">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Lapify","url":"https://lapify.be/","logo":"https://lapify.be/apple-touch-icon.png","telephone":"+32456675001","areaServed":"BE","sameAs":["https://instagram.com/lapify.be"],"description":"Digitale klantenkaarten in Apple Wallet en Google Wallet voor lokale zaken: stempelkaart, puntenkaart, niveaukaart, prepaidkaart, beurtenkaart, lidmaatschap en coupon."}</script>
 <link rel="preload" href="fonts/sora-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.classList.add("js")</script>
@@ -147,7 +147,7 @@
 
 <section class="band block" id="dashboard"><div class="inner">
   <div class="head center rv"><h2>Dashboard en beheer</h2><p class="muted">Je klanten en cijfers op één plek, op je gsm of computer.</p></div>
-  <figure class="shot rv" id="shot"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="shots live"><div class="dpre" id="dpre"><picture><source media="(max-width:640px)" srcset="dash-preview-m.jpg"><img class="on" src="dash-preview.jpg" alt="Voorbeeld van het Lapify-dashboard" loading="lazy" width="1280" height="760"></picture><div class="dov"><button type="button" class="dbtn" id="dbtn">Bekijk het dashboard live</button><span>Klik gerust rond, het is een demo</span></div></div><iframe id="dash-live" data-src="https://lapify-app-production.up.railway.app/zaak/demo-koffie?sector=koffie" title="Live demo van het Lapify-dashboard" hidden></iframe></div></figure>
+  <div class="dcta rv" id="dcta"><h3>Benieuwd hoe het dashboard eruitziet?</h3><p class="muted">Klik rond in een demo van een koffiezaak. Niets installeren.</p><button type="button" class="dbtn" id="dbtn">Bekijk het dashboard live</button></div><figure class="shot" id="shot" hidden><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="shots live"><iframe id="dash-live" data-src="https://lapify-app-production.up.railway.app/zaak/demo-koffie?sector=koffie" title="Live demo van het Lapify-dashboard"></iframe></div></figure>
   <ul class="ticks rv"><li data-d="overzicht"><b>Vandaag</b>Wat je vandaag kan doen</li><li data-d="klanten"><b>Klanten</b>Wie komt en wie wegblijft</li><li data-d="ontwerp"><b>Kaart ontwerpen</b>Pas je kaart zelf aan</li><li data-d="berichten"><b>Berichten</b>Naar iedereen of naar wie je aanduidt</li></ul>
   <details class="more-info big rv"><summary>Ontdek meer</summary><div>
     <ul class="cols">
@@ -299,6 +299,6 @@
 <div class="mbar" id="mbar"><a class="mwa" href="https://wa.me/32456675001" target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.7a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></a><a class="btn mcta" href="#aanvragen">Vraag gratis voorbeeld aan</a></div>
 <script>(function(){var b=document.getElementById('mbar'),f=document.getElementById('aanvragen');if(!b||!f||!('IntersectionObserver' in window))return;new IntersectionObserver(function(e){b.classList.toggle('hide',e[0].isIntersecting)},{threshold:.15}).observe(f);})();</script>
 <script src="js/site.js"></script>
-<script src="js/home.js?v=14"></script>
+<script src="js/home.js?v=15"></script>
 </body>
 </html>
