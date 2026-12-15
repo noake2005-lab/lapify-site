@@ -27,3 +27,9 @@
 .pvl{word-break:break-all;color:#A9C6FF;user-select:all}
 
 @media (max-width:760px){html{scroll-padding-bottom:96px}}
+
+.dpre{position:absolute;inset:0;overflow:hidden;background:#0f1115}.dpre img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;opacity:.9;transform:none}
+.dov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:linear-gradient(180deg,rgba(10,14,22,.25),rgba(10,14,22,.7))}
+.dbtn{font:600 17px/1 Inter,system-ui,sans-serif;padding:16px 28px;border-radius:999px;background:#4C8DFF;color:#fff;border:0;cursor:pointer;box-shadow:0 12px 34px rgba(76,141,255,.45);transition:transform .15s,box-shadow .15s}
+.dbtn:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(76,141,255,.55)}.dbtn:active{transform:scale(.97)}.dbtn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.dov span{color:#fff;font-size:14px;text-shadow:0 1px 8px rgba(0,0,0,.6)}
