@@ -146,7 +146,7 @@
   $('b-loc').addEventListener('change',e=>{st.loc=e.target.checked; render();});
 
   /* ---- examples ---- */
-  const LINK="https://lapify-app-production.up.railway.app/k/";
+  const LINK="https://app.lapify.be/k/";
   const EX=[
     {f:"beauty", sector:"Beauty", title:"Bloom Beauty Bar", text:"Wimpers, nagels, schoonheid.", slug:"demo-beauty", c:{...SECT.beauty, pal:"roze", icon:"hart", name:"Bloom Beauty Bar", filled:2}},
     {f:"barbers", sector:"Kapper", title:"The Gentlemen's Cut", text:"Kappers en barbershops.", slug:"demo-barber", c:{...SECT.barber, pal:"espresso", name:"Gentlemen's Cut", count:9, filled:3}},
@@ -188,7 +188,7 @@
   function renderSummary(){
     $('r-summary').innerHTML=(PAKKET?[["Pakket",PAKKETTEN[PAKKET]]]:[]).concat(cardSummary()).map(([k,v])=>`<dt>${k}</dt><dd>${k==='Kleuren'?v.match(/#[0-9A-F]{6}/gi).map(c=>`<i class="sw" style="background:${c}" title="${c}"></i>`).join(''):esc(v)}</dd>`).join('');
   }
-  const LEAD_URL="https://lapify-app-production.up.railway.app/lead";
+  const LEAD_URL="https://app.lapify.be/lead";
   const F=['r-name','r-biz','r-email'];
   const okMail=v=>/^[^\s@<>"]+@[^\s@<>"]+\.[a-z]{2,}$/i.test(v);
   function message(){
@@ -220,7 +220,7 @@
       const r=await fetch(LEAD_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
       const j=await r.json().catch(()=>({}));
       if(!r.ok||!j.ok) throw new Error(j.error||'');
-      const pv=/^https:\/\/lapify-app-production\.up\.railway\.app\/k\/vb-[a-f0-9]+$/.test(j.preview||'')?j.preview:'';
+      const pv=/^https:\/\/(app\.lapify\.be|lapify-app-production\.up\.railway\.app)\/k\/vb-[a-f0-9]+$/.test(j.preview||'')?j.preview:'';
       $('r-form').innerHTML=pv
         ?`<div class="sent" role="status"><h3>Bedankt, ${esc(body.name)}!</h3><p class="muted">Je voorbeeldkaart voor <b>${esc(body.business)}</b> staat al klaar. Open hem op je gsm en zet hem in je Wallet.</p><p><a class="btn" href="${pv}" target="_blank" rel="noopener">Open mijn voorbeeldkaart</a></p><p class="muted fine">${j.mailed?`Op je computer? We stuurden de link ook naar <b>${esc(body.email)}</b>. `:`Op je computer? Open deze link later op je gsm: <span class="pvl">${pv}</span> `}Vandaag nog nemen we contact op om hem op maat te maken.</p></div>`
         :`<div class="sent" role="status"><h3>Bedankt, ${esc(body.name)}!</h3><p class="muted">We hebben je aanvraag voor <b>${esc(body.business)}</b> goed ontvangen. We nemen vandaag nog contact op. Daarna krijg je van ons een link naar je gratis voorbeeldkaart op <b>${esc(body.email)}</b>.</p></div>`;
@@ -327,7 +327,7 @@
   const dt=all('.dtabs button');
   function dash(b){
     sel(dt,b);
-    const fr=document.getElementById('dash-live'); if(fr){ const u='https://lapify-app-production.up.railway.app/zaak/demo-koffie?sector=koffie&tab='+b.dataset.d; if(!$('shot').hidden&&fr.dataset.u&&fr.dataset.u!==u) fr.src=u; fr.dataset.u=u; }
+    const fr=document.getElementById('dash-live'); if(fr){ const u='https://app.lapify.be/zaak/demo-koffie?sector=koffie&tab='+b.dataset.d; if(!$('shot').hidden&&fr.dataset.u&&fr.dataset.u!==u) fr.src=u; fr.dataset.u=u; }
     all('.ticks li').forEach(x=>x.classList.toggle('on',x.dataset.d===b.dataset.d));
   }
   if(dt.length){ tabs(dt,dash); dash(dt[0]); }
@@ -388,7 +388,7 @@ document.querySelectorAll('img[src^="img/3d-"]').forEach(i=>{ const ok=()=>i.set
   const note=document.getElementById('d-wallet-note');
   const upd=()=>{ const b=seg.querySelector('[aria-pressed="true"]'), s=b&&SLUG[b.dataset.v];
     a.hidden=!s; note.textContent=s?'Opent een voorbeeldkaart voor jouw sector. Je eigen ontwerp sturen we mee met je aanvraag.':'Je ontwerp sturen we mee met je aanvraag.';
-    if(s) a.href='https://lapify-app-production.up.railway.app/k/'+s; };
+    if(s) a.href='https://app.lapify.be/k/'+s; };
   new MutationObserver(upd).observe(seg,{childList:true,subtree:true,attributes:true}); upd();
 })();
 
