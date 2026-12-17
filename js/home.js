@@ -206,7 +206,7 @@
     if(miss.length){ $(miss[0]).focus(); $('r-note').textContent="Vul je naam, je zaak en een geldig e-mailadres in."; return false; }
     return true;
   }
-  const NOTE="Je krijgt meteen een bevestiging. We antwoorden binnen twee werkdagen.";
+  const NOTE="Je krijgt meteen een bevestiging. We antwoorden vandaag nog.";
   $('r-sends').innerHTML=`<button type="submit" class="btn" id="r-send">Verstuur mijn aanvraag</button>`;
   $('r-note').textContent=NOTE;
   function links(){}
@@ -222,8 +222,8 @@
       if(!r.ok||!j.ok) throw new Error(j.error||'');
       const pv=/^https:\/\/lapify-app-production\.up\.railway\.app\/k\/vb-[a-f0-9]+$/.test(j.preview||'')?j.preview:'';
       $('r-form').innerHTML=pv
-        ?`<div class="sent" role="status"><h3>Bedankt, ${esc(body.name)}!</h3><p class="muted">Je voorbeeldkaart voor <b>${esc(body.business)}</b> staat al klaar. Open hem op je gsm en zet hem in je Wallet.</p><p><a class="btn" href="${pv}" target="_blank" rel="noopener">Open mijn voorbeeldkaart</a></p><p class="muted fine">${j.mailed?`Op je computer? We stuurden de link ook naar <b>${esc(body.email)}</b>. `:`Op je computer? Open deze link later op je gsm: <span class="pvl">${pv}</span> `}Binnen twee werkdagen nemen we contact op om hem op maat te maken.</p></div>`
-        :`<div class="sent" role="status"><h3>Bedankt, ${esc(body.name)}!</h3><p class="muted">We hebben je aanvraag voor <b>${esc(body.business)}</b> goed ontvangen. Binnen twee werkdagen krijg je van ons een link naar je gratis voorbeeldkaart op <b>${esc(body.email)}</b>.</p></div>`;
+        ?`<div class="sent" role="status"><h3>Bedankt, ${esc(body.name)}!</h3><p class="muted">Je voorbeeldkaart voor <b>${esc(body.business)}</b> staat al klaar. Open hem op je gsm en zet hem in je Wallet.</p><p><a class="btn" href="${pv}" target="_blank" rel="noopener">Open mijn voorbeeldkaart</a></p><p class="muted fine">${j.mailed?`Op je computer? We stuurden de link ook naar <b>${esc(body.email)}</b>. `:`Op je computer? Open deze link later op je gsm: <span class="pvl">${pv}</span> `}Vandaag nog nemen we contact op om hem op maat te maken.</p></div>`
+        :`<div class="sent" role="status"><h3>Bedankt, ${esc(body.name)}!</h3><p class="muted">We hebben je aanvraag voor <b>${esc(body.business)}</b> goed ontvangen. We nemen vandaag nog contact op. Daarna krijg je van ons een link naar je gratis voorbeeldkaart op <b>${esc(body.email)}</b>.</p></div>`;
     }catch(err){
       btn.disabled=false; btn.textContent="Verstuur mijn aanvraag";
       const m=encodeURIComponent(message());
