@@ -32,3 +32,24 @@
 .dbtn:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(76,141,255,.55)}.dbtn:active{transform:scale(.97)}.dbtn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 
 .dcta{max-width:560px;margin:0 auto;padding:36px 28px;text-align:center;border:1px solid var(--line);border-radius:20px;background:var(--paper)}.dcta h3{font-size:22px;margin:0 0 8px}.dcta p{margin:0 0 22px}
+
+/* uitlegvideo */
+.vbtn{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:8px 16px 8px 8px;border:0;border-radius:999px;background:rgba(76,141,255,.12);color:#cfe0ff;font:600 15px/1 var(--font);cursor:pointer;box-shadow:inset 0 0 0 1px rgba(76,141,255,.35);transition:background .25s,transform .35s var(--out)}
+.vbtn:hover{background:rgba(76,141,255,.22);transform:translateY(-1px)}
+.vbtn:focus-visible{outline:2px solid #4C8DFF;outline-offset:3px}
+.vbtn .vplay{width:30px;height:30px;border-radius:50%;background:#4C8DFF;color:#fff;display:inline-flex;align-items:center;justify-content:center}
+.vbtn .vplay svg{margin-left:2px}
+.vbtn small{font-weight:500;color:#8fa6cc;font-size:13px}
+.head .vbtn{margin-top:14px}
+.vmodal{position:fixed;inset:0;z-index:1000;background:rgba(5,7,12,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
+.vmodal[hidden]{display:none}
+.vbox{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;height:min(86vh,calc((100vw - 32px)*16/9 + 70px));max-height:100%}
+.vbox video{height:calc(100% - 68px);max-width:calc(100vw - 32px);aspect-ratio:9/16;border-radius:22px;background:#0b0e15;box-shadow:0 30px 90px rgba(0,0,0,.6);object-fit:contain}
+.vclose{position:absolute;top:-6px;right:-6px;transform:translate(40%,-40%);width:42px;height:42px;border-radius:50%;border:0;background:#1a2030;color:#fff;font-size:26px;line-height:1;cursor:pointer;z-index:2;box-shadow:0 4px 20px rgba(0,0,0,.5)}
+.vclose:focus-visible{outline:2px solid #4C8DFF;outline-offset:2px}
+.vcta[hidden]{display:none}
+html.vopen{overflow:hidden}
+@media (max-width:600px){.vclose{transform:none;top:8px;right:8px}}
+.light .vbtn{background:#fff;color:#0B0E14;box-shadow:inset 0 0 0 1px #d5deec,0 2px 10px rgba(11,14,20,.06)}
+.light .vbtn:hover{background:#f4f7fc}
+.light .vbtn small{color:#5a6577}
