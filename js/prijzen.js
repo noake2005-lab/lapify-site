@@ -11,11 +11,11 @@
     bakker:{name:"Bakker",m:45,k:250,t:9,f:4,n:10,r:1.5,ex:"Bakkerij Ter Linde, Zwalm",unit:"klant",cmp:"een brood"},
     andere:{name:"Andere",m:50,k:120,t:25,f:1,n:10,r:5}
   };
-  let sector='kapper', price=59;
+  let sector='kapper', price=59, had=true;
 
   function calc(k,t,f,u,n,r,p,m){
     const base=k*f, extra=base*u/100, rev=extra*t, mar=rev*m/100;
-    const rewards=(base+extra)/n, rewCost=rewards*r, net=mar-rewCost-p, per=t*m/100;
+    const rewards=(had?extra:base+extra)/n, rewCost=rewards*r, net=mar-rewCost-p, per=t*m/100;
     return {base,extra,rev,mar,rewards,rewCost,net,roi:p>0?net/p:0,be:per>0?Math.ceil((p+rewCost)/per):0};
   }
 
@@ -35,7 +35,7 @@
     $('o-ext-s').textContent=`${dec(c.base)} bezoeken nu, ${v.u}% meer`;
     $('o-rev').textContent=eur(c.rev); $('o-mar').textContent=eur(c.mar); $('o-mar-s').textContent=`${v.m}% van ${eur(c.rev)}`;
     $('o-rew').textContent='− '+eur(c.rewCost);
-    $('o-rew-s').textContent=`± ${dec(c.rewards)} beloningen à ${eur(v.r,v.r%1!==0)}`;
+    $('o-rew-s').textContent=`± ${dec(c.rewards)} ${had?'extra ':''}beloningen à ${eur(v.r,v.r%1!==0)}`;
     $('o-sub').textContent='− '+eur(price);
     $('o-sub-s').textContent=price===29?'Start':price===59?'Groei':'Pro';
     $('o-roi').innerHTML=c.net>0?`Elke euro aan Lapify brengt <b>${dec(Math.max(0,c.roi+1))}×</b> terug`:`Met deze cijfers verdien je het <b>niet</b> terug`;
@@ -44,6 +44,11 @@
     $('b-rev').style.width=(c.mar/mx*100)+'%'; $('b-cost').style.width=((c.rewCost+price)/mx*100)+'%';
     $('o-net').style.color=c.net>0?'':'var(--minus)';
   }
+
+  /* papieren kaart ja/nee */
+  $('had').addEventListener('click',e=>{const bt=e.target.closest('button'); if(!bt)return; had=bt.dataset.h==='1';
+    $('had').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===bt));
+    $('had-s').textContent=had?'Dan geef je die beloningen nu al. We rekenen alleen de beloningen op de extra bezoeken.':'Dan zijn alle beloningen nieuw. We rekenen ze allemaal mee.'; upd(); });
 
   /* sector buttons */
   $('sector').innerHTML=Object.entries(S).map(([key,o])=>`<button type="button" data-s="${key}" aria-pressed="${key===sector}">${o.name}</button>`).join('');
