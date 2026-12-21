@@ -301,7 +301,7 @@
 <script>(function(){var b=document.getElementById('mbar'),f=document.getElementById('aanvragen');if(!b||!f||!('IntersectionObserver' in window))return;new IntersectionObserver(function(e){b.classList.toggle('hide',e[0].isIntersecting)},{threshold:.15}).observe(f);})();</script>
 <div class="vmodal" id="vmodal" hidden role="dialog" aria-modal="true" aria-label="Uitlegvideo over Lapify"><div class="vbox"><button type="button" class="vclose" id="vclose" aria-label="Video sluiten">&times;</button><video id="vplayer" controls playsinline preload="none" poster="media/uitleg-poster.jpg"></video><a class="btn vcta" id="vcta" href="#aanvragen" hidden>Vraag je gratis voorbeeld</a></div></div>
 <script>(function(){var m=document.getElementById('vmodal'),v=document.getElementById('vplayer'),c=document.getElementById('vcta'),last;if(!m)return;
-function open(e){last=e&&e.currentTarget;if(!v.src)v.src='media/uitleg_1.mp4';m.hidden=false;document.documentElement.classList.add('vopen');c.hidden=true;try{v.currentTime=0}catch(x){}var p=v.play();if(p&&p.catch)p.catch(function(){});document.getElementById('vclose').focus()}
+function open(e){last=e&&e.currentTarget;if(!v.src)v.src='media/uitleg2.mp4';m.hidden=false;document.documentElement.classList.add('vopen');c.hidden=true;try{v.currentTime=0}catch(x){}var p=v.play();if(p&&p.catch)p.catch(function(){});document.getElementById('vclose').focus()}
 function close(){v.pause();m.hidden=true;document.documentElement.classList.remove('vopen');if(last)last.focus()}
 document.querySelectorAll('[data-uitleg]').forEach(function(b){b.addEventListener('click',open)});
 document.getElementById('vclose').addEventListener('click',close);
