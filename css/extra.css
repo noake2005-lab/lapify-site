@@ -53,3 +53,4 @@ html.vopen{overflow:hidden}
 .light .vbtn{background:#fff;color:#0B0E14;box-shadow:inset 0 0 0 1px #d5deec,0 2px 10px rgba(11,14,20,.06)}
 .light .vbtn:hover{background:#f4f7fc}
 .light .vbtn small{color:#5a6577}
+@media (max-width:760px){.nav .btn.sm{display:none}.nav .mnav{margin-left:auto}.hero-text .pill,.hero-text .chips,.hero-text .btn.ghost{display:none}.mbar.top{transform:translateY(110%)}}
