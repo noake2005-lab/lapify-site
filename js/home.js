@@ -249,7 +249,7 @@
     document.querySelectorAll('.plan').forEach(pl=>{
       const el=pl.querySelector('[data-m]'), m=+el.dataset.m, j=+el.dataset.j;
       el.textContent='€ '+(b==='j'?j:m);
-      pl.querySelector('[data-per]').textContent=(b==='j'?'per jaar':'per maand')+', excl. btw';
+      pl.querySelector('[data-per]').textContent=(b==='j'?'per jaar':'per maand');
       pl.querySelector('[data-yr]').textContent=(b==='j'?('Je bespaart € '+(m*12-j)+' per jaar'):('Of € '+j+' per jaar'));
     });
   }

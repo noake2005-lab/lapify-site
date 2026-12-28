@@ -65,7 +65,7 @@
     document.querySelectorAll('.ptable thead th[data-m]').forEach(pl=>{
       const m=+pl.dataset.m, y=m*10, o=+pl.dataset.o, os=o?`+ ${eur(o)} opstart`:'opstart gratis';
       pl.querySelector('[data-price]').textContent=mode==='j'?eur(y):eur(m);
-      pl.querySelector('[data-per]').textContent=mode==='j'?'per jaar, excl. btw':'per maand, excl. btw';
+      pl.querySelector('[data-per]').textContent=mode==='j'?'per jaar':'per maand';
       pl.querySelector('[data-yr]').innerHTML=(mode==='j'?`± ${eur(y/12,true)} per maand · je bespaart ${eur(m*2)}`:`of ${eur(y)} per jaar`);
       pl.querySelector('[data-pay]').innerHTML=mode==='j'?`30 dagen <b>gratis</b>, daarna ${eur(y+o)} per jaar (${os})`:`30 dagen <b>gratis</b>, daarna ${eur(m+o)} per maand (${os})`;
     });
