@@ -60,7 +60,11 @@
   /* plans: monthly / yearly */
   const perDay=(v,days)=>{const d=v/days; const r=Math.round(d*10)/10; return '± € '+(r%1===0?String(r):r.toFixed(2).replace('.',','))+' per dag';};
   const bs=document.querySelectorAll('.bill button');
+  /* online starten via Stripe (maand of jaar); zonder jaarlink valt de knop terug op de aanvraag */
+  const BUY={start:{m:'https://buy.stripe.com/9B63cxgkyf0A1Ma9Za77O00',j:''},groei:{m:'https://buy.stripe.com/00w9AVecq3hS1Mab3e77O01',j:''},pro:{m:'https://buy.stripe.com/00waEZecqf0AeyWdbm77O02',j:''}};
+  function buyLinks(mode){ document.querySelectorAll('[data-buy]').forEach(a=>{ const u=(BUY[a.dataset.buy]||{})[mode]; if(u){a.href=u; a.rel='noopener';} else {a.href='index.html?pakket='+a.dataset.buy+'#aanvragen'; a.removeAttribute('rel');} }); }
   function bill(mode){
+    buyLinks(mode);
     bs.forEach(x=>x.setAttribute('aria-pressed',x.dataset.b===mode));
     document.querySelectorAll('.ptable thead th[data-m]').forEach(pl=>{
       const m=+pl.dataset.m, y=m*10, o=+pl.dataset.o, os=o?`+ ${eur(o)} opstart`:'opstart gratis';
