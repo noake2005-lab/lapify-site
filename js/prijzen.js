@@ -61,7 +61,7 @@
   const perDay=(v,days)=>{const d=v/days; const r=Math.round(d*10)/10; return '± € '+(r%1===0?String(r):r.toFixed(2).replace('.',','))+' per dag';};
   const bs=document.querySelectorAll('.bill button');
   /* online starten via Stripe (maand of jaar); zonder jaarlink valt de knop terug op de aanvraag */
-  const BUY={start:{m:'https://buy.stripe.com/9B63cxgkyf0A1Ma9Za77O00',j:''},groei:{m:'https://buy.stripe.com/00w9AVecq3hS1Mab3e77O01',j:''},pro:{m:'https://buy.stripe.com/00waEZecqf0AeyWdbm77O02',j:''}};
+  const BUY={start:{m:'https://buy.stripe.com/9B63cxgkyf0A1Ma9Za77O00',j:'https://buy.stripe.com/14A8wR9WacSs8ay4EQ77O04'},groei:{m:'https://buy.stripe.com/00w9AVecq3hS1Mab3e77O01',j:'https://buy.stripe.com/8x2eVf8S6cSscqOgny77O06'},pro:{m:'https://buy.stripe.com/00waEZecqf0AeyWdbm77O02',j:'https://buy.stripe.com/7sY3cxc4i3hScqO9Za77O05'}};
   function buyLinks(mode){ document.querySelectorAll('[data-buy]').forEach(a=>{ const u=(BUY[a.dataset.buy]||{})[mode]; if(u){a.href=u; a.rel='noopener';} else {a.href='index.html?pakket='+a.dataset.buy+'#aanvragen'; a.removeAttribute('rel');} }); }
   function bill(mode){
     buyLinks(mode);
