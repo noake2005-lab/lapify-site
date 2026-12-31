@@ -244,7 +244,10 @@
 (function(){
   const bs=document.querySelectorAll('.bill button'); if(!bs.length) return;
   const perDay=(v,days)=>{const d=v/days; const r=Math.round(d*10)/10; return '± € '+(r%1===0?String(r):r.toFixed(2).replace('.',','))+' per dag';};
+  /* online starten via Stripe, zelfde links als prijzen.html */
+  const BUY={start:{m:'https://buy.stripe.com/9B63cxgkyf0A1Ma9Za77O00',j:'https://buy.stripe.com/14A8wR9WacSs8ay4EQ77O04'},groei:{m:'https://buy.stripe.com/00w9AVecq3hS1Mab3e77O01',j:'https://buy.stripe.com/8x2eVf8S6cSscqOgny77O06'},pro:{m:'https://buy.stripe.com/00waEZecqf0AeyWdbm77O02',j:'https://buy.stripe.com/7sY3cxc4i3hScqO9Za77O05'}};
   function set(b){
+    document.querySelectorAll('.plan [data-buy]').forEach(a=>{const u=(BUY[a.dataset.buy]||{})[b]; if(u) a.href=u;});
     bs.forEach(x=>x.setAttribute('aria-pressed', x.dataset.b===b?'true':'false'));
     document.querySelectorAll('.plan').forEach(pl=>{
       const el=pl.querySelector('[data-m]'), m=+el.dataset.m, j=+el.dataset.j;
